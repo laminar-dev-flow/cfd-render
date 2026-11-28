@@ -1,0 +1,9 @@
+# Normalize text files to LF in the repository
+* text=auto eol=lf
+
+# VTK files may contain raw binary data: never touch their bytes
+*.vtu binary
+*.vtk binary
+*.vtp binary
+*.vtm binary
+*.blend binary

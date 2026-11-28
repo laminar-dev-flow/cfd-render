@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# --- Blender ---
+*.blend
+*.blend1
+*.blend2
+*.blend@
+# Built extension packages (made with `blender --command extension build`)
+*.zip
+build/
+dist/
+
+# --- CFD data ---
+# Real results (pitzDaily...) live in samples/ but stay out of git.
+# Only tiny test files (< 1 MB) are versioned, in samples/tiny/.
+samples/*
+!samples/tiny/
+*.foam
+processor*/
+VTK/
+
+# --- OS / editors ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# --- Local / private (never in the public repository) ---
+.claude/
+private/
+/CLAUDE.md

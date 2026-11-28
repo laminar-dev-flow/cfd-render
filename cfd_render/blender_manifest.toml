@@ -1,0 +1,20 @@
+# Extension manifest, read by Blender 4.2+ (replaces the old bl_info dict).
+# Reference: https://docs.blender.org/manual/en/latest/advanced/extensions/getting_started.html
+schema_version = "1.0.0"
+
+id = "cfd_render"
+version = "0.1.0"
+name = "CFD Render"
+tagline = "Turn CFD results into clean studio renders in a few clicks"
+maintainer = "laminar-dev-flow"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+tags = ["Import-Export", "Material", "Render"]
+
+# Extensions must declare what they access. We only read files the user picks.
+[permissions]
+files = "Import CFD result files from disk"
