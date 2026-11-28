@@ -21,11 +21,14 @@ _spec.loader.exec_module(vtu_reader)
 
 
 def describe(fields):
-    """'p (scalar), U (3 comp.)' from a dict of numpy arrays."""
+    """'p (scalar, -8.2..14), U (3 comp., |U| 0..10)' from a dict of numpy arrays."""
     parts = []
     for name, arr in fields.items():
-        kind = "scalar" if arr.ndim == 1 else f"{arr.shape[1]} comp."
-        parts.append(f"{name} ({kind})")
+        if arr.ndim == 1:
+            kind, values = "scalar", arr
+        else:
+            kind, values = f"{arr.shape[1]} comp., |{name}|", (arr ** 2).sum(axis=1) ** 0.5
+        parts.append(f"{name} ({kind} {values.min():.4g}..{values.max():.4g})")
     return ", ".join(parts) or "-"
 
 
