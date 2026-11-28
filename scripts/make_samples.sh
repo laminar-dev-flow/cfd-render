@@ -4,7 +4,9 @@
 # Computes one public OpenFOAM tutorial and copies its internal.vtu to
 # /out/<case>/internal.vtu.
 #
-# Usage: make_samples.sh pitzDaily|elbow|damBreak
+# Usage: make_samples.sh pitzDaily|elbow|damBreak [REFINE]
+#   REFINE (default 1): multiply the blockMesh cell counts in x and y (z unchanged);
+#   the result then goes to /out/<case>_x<REFINE>/ instead.
 
 # 1. Load the OpenFOAM environment (solvers, $FOAM_TUTORIALS...).
 #    Its bashrc returns harmless non-zero codes internally, so stop-on-error
@@ -28,6 +30,15 @@ rm -rf "$WORK"
 cp -r "$FOAM_TUTORIALS/$TUTO" "$WORK"
 cd "$WORK"
 
+REFINE="${2:-1}"
+OUT="/out/$CASE"
+if [ "$REFINE" != 1 ]; then
+    # "hex (...) (nx ny nz)" -> "hex (...) (nx*R ny*R nz)" in every block.
+    R="$REFINE" perl -pi -e 's/^(\s*hex\s*\([^)]*\)\s*\()(\d+)\s+(\d+)/$1.($2*$ENV{R})." ".($3*$ENV{R})/e' system/blockMeshDict
+    grep -E "^\s*hex" system/blockMeshDict || { echo "$CASE: no blockMesh blocks to refine"; exit 1; }
+    OUT="/out/${CASE}_x$REFINE"
+fi
+
 # 4. Solve. Tutorials that ship an Allrun (elbow, damBreak) use it as is;
 #    pitzDaily has none: mesh + steady solve.
 echo "$CASE: solving (a few minutes at most)..."
@@ -46,5 +57,5 @@ echo "$CASE: foamToVTK ${TIME[*]}..."
 foamToVTK "${TIME[@]}" > log.foamToVTK 2>&1
 VTU=$(find VTK -name internal.vtu | sort | tail -n 1)
 echo "Result: $VTU ($(du -h "$VTU" | cut -f1))"
-mkdir -p "/out/$CASE"
-cp "$VTU" "/out/$CASE/internal.vtu"
+mkdir -p "$OUT"
+cp "$VTU" "$OUT/internal.vtu"

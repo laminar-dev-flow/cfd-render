@@ -23,7 +23,9 @@ recomputes and overwrites the file. The same command also builds
 `samples/elbow/` (icoFoam, last time step) and `samples/damBreak/` (interFoam,
 t = 0.3 s), used for the images in `docs/images/` (rendered with
 `scripts/render_showcase.py`); `.\scripts\make_samples.ps1 elbow` runs one case
-only. Check the result without opening it:
+only. The damBreak image uses a 2x finer mesh:
+`.\scripts\make_samples.ps1 -Refine 2 damBreak` (writes `samples/damBreak_x2/`).
+Check the result without opening it:
 
 ```powershell
 python tests/vtu_info.py samples/pitzDaily/internal.vtu
