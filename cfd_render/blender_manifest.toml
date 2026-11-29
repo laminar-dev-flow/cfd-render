@@ -8,6 +8,7 @@ name = "CFD Render"
 tagline = "Turn CFD results into clean studio renders in a few clicks"
 maintainer = "laminar-dev-flow"
 type = "add-on"
+website = "https://github.com/laminar-dev-flow/cfd-render"
 
 blender_version_min = "4.2.0"
 
