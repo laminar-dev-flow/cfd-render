@@ -196,7 +196,7 @@ def _on_change(self, context):
 
 def draw(layout, obj, context):
     box = layout.box()
-    box.label(text="Legend", icon="SEQUENCE_COLOR_04")
+    box.label(text="Legend", icon="OUTLINER_OB_FONT")  # exists in 4.2 and 5.x
     box.prop(obj, "cfd_legend_show")
     if studio_camera(context.scene) is None:
         box.label(text="Run the Studio preset first", icon="INFO")
