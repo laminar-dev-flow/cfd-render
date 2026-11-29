@@ -20,6 +20,18 @@ args = sys.argv[sys.argv.index("--") + 1:]
 vtu_path = args[0]
 png_path = args[1] if len(args) > 1 else None
 
+# Every icon="..." in the add-on source must exist in this Blender: a renamed
+# icon raises inside draw() and silently cuts the rest of the panel.
+import glob  # noqa: E402
+import re  # noqa: E402
+
+known_icons = set(bpy.types.UILayout.bl_rna.functions["label"].parameters["icon"].enum_items.keys())
+used_icons = {name for path in glob.glob(os.path.join(ROOT, "cfd_render", "*.py"))
+              for name in re.findall(r"""icon\s*=\s*["'](\w+)["']""", open(path, encoding="utf-8").read())}
+assert used_icons, "no icon found in the source"
+assert used_icons <= known_icons, f"icons missing in Blender {bpy.app.version_string}: {sorted(used_icons - known_icons)}"
+print("ICONS OK", sorted(used_icons))
+
 cfd_render.register()
 bpy.ops.object.select_all(action="SELECT")
 bpy.ops.object.delete()  # start from an empty scene

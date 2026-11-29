@@ -5,7 +5,8 @@
         FILE.vtu OUT.png FIELD COLORMAP MIN|auto MAX|auto "TITLE" "UNITS" [PERCENT]
 
 Same export settings as docs/images: Eevee (Studio preset), 1920x1080, PNG RGB,
-compression 100, no dithering, no text metadata in the file.
+compression 100, no dithering, then scripts/strip_png_metadata.py: only
+IHDR, PLTE, tRNS, IDAT and IEND chunks left in the file.
 """
 
 import os
@@ -52,3 +53,9 @@ for prop in r.bl_rna.properties:
 r.filepath = os.path.abspath(png)
 bpy.ops.render.render(write_still=True)
 print("RENDERED", r.filepath)
+
+# Blender still writes color/EXIF chunks: keep only IHDR, PLTE, tRNS, IDAT, IEND.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import strip_png_metadata  # noqa: E402
+
+print("STRIPPED", strip_png_metadata.strip(r.filepath))
