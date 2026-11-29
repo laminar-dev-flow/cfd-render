@@ -13,8 +13,9 @@ A Blender add-on that turns CFD results into clean studio renders: import a
 
 ## Usage
 
-1. *File > Import > CFD Result (.vtu)*. The outer surface of the mesh is imported
-   with all its fields.
+1. *File > Import > CFD Result (.vtu)*. The outer surface of the mesh is imported.
+   Scalar fields and 3-component vectors (shown as magnitude) are read, on points
+   and on cells. Other fields (tensors, etc.) are skipped.
 2. In the 3D viewport sidebar (`N`), *CFD Render* tab: pick a field, a colormap
    and a range, then click **Color by Field**.
 3. Click **Studio** (camera, lights, background, color-bar legend), then `F12` to render.
@@ -24,6 +25,8 @@ A Blender add-on that turns CFD results into clean studio renders: import a
 - Blender 4.2 LTS and later.
 - Input: VTK XML unstructured grid files (`.vtu`), ASCII, binary or appended,
   optionally zlib-compressed. Legacy `.vtk`, `.vtp` and multi-piece files are not supported.
+- One file per import, so one time step. Time series (`.pvd`) are not supported.
+- Vectors are colored by magnitude only, not by component.
 - No external dependency (no VTK install needed).
 
 ## License
